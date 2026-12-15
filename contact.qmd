@@ -28,7 +28,61 @@ The AffCom Lab is located in **Fraser Hall Room #455** at the University of Kans
 
 ## Email Us
 
+Send us a message below, or email Dr. Girard directly at <jmgirard@ku.edu>.
+
 ```{=html}
-<script src="https://cdn.form.io/formiojs/formio.embed.js?src=https://ejlffjjksoybevj.form.io/affcomlabcontactform&libs=true"></script>
+<style>
+.contact-form { display: grid; gap: 1rem; max-width: 640px; margin: 0.75rem 0 2rem; }
+.contact-form .cf-row { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+@media (max-width: 575px) { .contact-form .cf-row { grid-template-columns: 1fr; } }
+.contact-form label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.95rem; }
+.contact-form input, .contact-form textarea { font: inherit; font-weight: 400; color: #1c1a17; background: #fff; border: 1px solid #e2dbd0; border-radius: 10px; padding: 0.6rem 0.75rem; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #1c1a17; box-shadow: 0 0 0 3px rgba(28, 26, 23, 0.12); }
+.contact-form textarea { resize: vertical; min-height: 9rem; }
+.contact-form .cf-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.contact-form button { cursor: pointer; }
+.contact-form button:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: none; }
+.contact-form .cf-status { color: #6d675f; }
+.contact-form .cf-hp { display: none; }
+</style>
+<!-- Messages go through Web3Forms (web3forms.com), which emails them to jmgirard@ku.edu.
+     The access key is public by design: it can only send to that address. -->
+<form class="contact-form" id="contact-form">
+  <input type="hidden" name="access_key" value="0e89a9ec-6059-43b0-bd39-d334281a0655">
+  <input type="hidden" name="subject" value="New message from the AffCom Lab website">
+  <input type="hidden" name="from_name" value="AffCom Lab website">
+  <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="cf-row">
+    <label>Name<input type="text" name="name" required autocomplete="name"></label>
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+  </div>
+  <label>Message<textarea name="message" rows="6" required></textarea></label>
+  <div class="cf-actions">
+    <button type="submit" class="btn-primary">Send message</button>
+    <span class="cf-status" role="status" aria-live="polite"></span>
+  </div>
+</form>
+<script>
+document.getElementById('contact-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.target;
+  const status = form.querySelector('.cf-status');
+  const button = form.querySelector('button');
+  button.disabled = true;
+  status.textContent = 'Sending\u2026';
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form),
+    });
+    const result = await response.json();
+    if (!result.success) throw new Error(result.message);
+    form.reset();
+    status.textContent = 'Thanks! Your message was sent.';
+  } catch (err) {
+    status.textContent = 'Sorry, the message did not go through. Please use the email address above instead.';
+  }
+  button.disabled = false;
+});
+</script>
 ```
 
