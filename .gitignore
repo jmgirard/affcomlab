@@ -15,3 +15,6 @@
 
 # execute results that quarto render writes next to the people pages
 /people_files/
+
+# intermediate file scripts/build_cv.sh writes on its way to the CV PDF
+/cv/_cv.typ

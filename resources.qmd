@@ -180,7 +180,7 @@ R package for working with Hierarchical Taxonomy of Psychopathology (HiTOP) data
 ::: {.res-card}
 [Experimental]{.res-tag .experimental}
 
-### [zotero-plugin-index](https://jmgirard.github.io/zotero-plugin-index)
+### [Zotdex](https://zotdex.jmgirard.com)
 
 Community index of Zotero 7+ plugins with tracked version compatibility.
 :::

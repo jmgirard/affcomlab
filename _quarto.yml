@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  pre-render:
+    - scripts/build_cv.sh
   post-render:
     - node scripts/check_slides.mjs
   resources:

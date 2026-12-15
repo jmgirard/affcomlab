@@ -1,0 +1,373 @@
+# Source for the CV at people/staff/girard_cv.pdf; scripts/build_cv.sh turns it into a PDF.
+#
+# Text is Markdown: *italic*, **bold**, [text](url).
+# Every item takes the same fields, all optional but `what`:
+#   what   main line              url    link for the main line
+#   start  first date             end    last date, or "present"
+#   where  place shown right of the first detail line; a list puts one per line
+#   lines  detail lines under the main line
+# A section holds one of:
+#   items         a list of items
+#   groups        a list of {title, items}
+#   publications  the CSL types from publications.bib to list, formatted with apa.csl
+#   resources     the `##` headings of resources.qmd to copy, one group each
+
+name: Jeffrey M. Girard, PhD
+contact:
+  - +1-785-864-0841
+  - jmgirard@ku.edu
+  - affcom.ku.edu
+
+sections:
+
+  - title: Positions
+    items:
+      - what: Principal Scientist (sabbatical appointment)
+        start: 2026
+        end: present
+        lines: [Fluid Concepts Research]
+      - what: Associate Professor
+        start: 2025
+        end: present
+        lines: ["Department of Psychology, University of Kansas ([psych.ku.edu](https://psych.ku.edu))"]
+      - what: Co-Director, *Kansas Data Science Consortium*
+        start: 2023
+        end: 2026
+        lines: ["University of Kansas ([data.ku.edu](https://data.ku.edu))"]
+      - what: Program Director, *Brain, Behavior, and Quantitative Science* Program
+        start: 2022
+        end: 2026
+        lines: ["Department of Psychology, University of Kansas ([bbq.ku.edu](https://bbq.ku.edu))"]
+      - what: Assistant Professor and Wright Faculty Scholar
+        start: 2020
+        end: 2025
+        lines: ["Department of Psychology, University of Kansas ([psych.ku.edu](https://psych.ku.edu))"]
+
+  - title: Academic History
+    items:
+      - what: Postdoctoral Research Associate, Carnegie Mellon University *(Computer Science)*
+        start: 2018
+        end: 2020
+      - what: Clinical Internship, University of Mississippi Medical Center *(Psychiatry)*
+        start: 2017
+        end: 2018
+      - what: Doctor of Philosophy, University of Pittsburgh *(Clinical Psychology)*
+        start: 2013
+        end: 2018
+      - what: Master of Science, University of Pittsburgh *(Clinical Psychology)*
+        start: 2010
+        end: 2013
+      - what: Bachelor of Arts, University of Washington *(Psychology and Philosophy)*
+        start: 2005
+        end: 2009
+
+  - title: Editorial History
+    note: Impact factors (IF) are 2025 values from Journal Citation Reports.
+    items:
+      - what: Consulting Editor, *NPP Digital Psychiatry and Neuroscience*
+        start: 2023
+        end: present
+      - what: Consulting Editor, *Journal of Psychopathology and Clinical Science* (IF=4.6)
+        start: 2022
+        end: present
+      - what: Consulting Editor, *Clinical Psychological Science* (IF=5.1)
+        start: 2021
+        end: present
+      - what: Associate Editor, *Collabra Psychology* (IF=2.6)
+        start: 2021
+        end: 2026
+      - what: Associate Editor, *IEEE Transactions on Affective Computing* (IF=11.3)
+        start: 2022
+        end: 2025
+      - what: Consulting Editor, *European Journal of Personality* (IF=4.8)
+        start: 2021
+      - what: Consulting Editor, *Psychological Assessment* (IF=3.1)
+        start: 2020
+        end: 2022
+
+  - title: Current Research Grants
+    items:
+      - what: Developing and Evaluating a Firefighter Self-Administered Neurostimulation Intervention for Traumatic Stress to Reduce Alcohol Use
+        url: https://reporter.nih.gov/search/VHq29hWsOEe09NqU6a9uwg/project-details/11286679
+        start: 2026
+        end: 2029
+        lines:
+          - National Institutes of Health (NIAAA), R34 AA032824
+          - "Role: Co-Investigator (PI: Sprunger)"
+      - what: Assessment of Eating Disorder and Comorbidity Risk and Resilience in a Nationally Representative Sample of Recent Military Enlistees
+        start: 2025
+        end: 2027
+        lines:
+          - Department of Defense
+          - "Role: Co-Investigator (PI: Forbush)"
+      - what: "Building Healthy Eating and Self-Esteem Together for University Students (BEST-U): A Pilot Randomized Controlled Trial of an mHealth Intervention for Binge-Spectrum Disorders"
+        url: https://reporter.nih.gov/search/H2Wh_HWYVkmXdVLBTt67eA/project-details/11036075
+        start: 2025
+        end: 2027
+        lines:
+          - National Institutes of Health (NIMH), R34 MH134930
+          - "Role: Co-Investigator (PIs: Forbush, Christensen-Pacella)"
+      - what: Computational Assessment of Communicative Behaviors in Posttraumatic Stress
+        start: 2025
+        end: 2026
+        lines:
+          - "Pilot Project, National Institutes of Health (NIGMS), P20 GM152280 (Leveraging Big Data to Improve Women's Health)"
+          - "Role: Principal Investigator"
+
+  - title: Completed Research Grants
+    items:
+      - what: Context-Adaptive Multimodal Informatics for Psychiatric Discharge Planning
+        url: https://reporter.nih.gov/search/ceRoGGw-OkOqXhS1t79E-g/project-details/10167040
+        start: 2021
+        end: 2025
+        lines:
+          - National Institutes of Health (NIMH, Smart and Connected Health), R01 MH125740
+          - "Role: Co-Investigator (PI: Baker; Co-I: Morency)"
+      - what: "Kansas Data Science Training Pathways: An Integrated Model"
+        start: 2024
+        end: 2024
+        lines:
+          - National Science Foundation (EPSCoR), ARISE REI Award
+          - "Role: Principal Investigator (Co-I: Sturm)"
+      - what: Novel Scalable Mental Health Screening Procedures on Ubiquitous Sensing Devices
+        start: 2022
+        lines:
+          - Google LLC, Gift
+          - "Role: Principal Investigator"
+      - what: Multimodal Dynamics of Parent-Child Interactions and Suicide Risk
+        url: https://reporter.nih.gov/search/zafCNmbyiEaoNmH7fETfNg/project-details/10510227
+        start: 2022
+        end: 2023
+        lines:
+          - National Institutes of Health (NIMH), R21 MH130767
+          - "Role: Co-Investigator (PIs: Burke, Liu; Co-I: Morency)"
+      - what: Towards Automated Multimodal Behavioral Screening for Depression
+        url: https://healthdataalliance.com/partners/carnegie-mellon-university/
+        start: 2019
+        end: 2021
+        lines:
+          - Pittsburgh Health Data Alliance, Center for Machine Learning and Health
+          - "Role: Co-Investigator (PIs: Morency, Szigethy)"
+      - what: Dyadic Behavior Informatics for Psychotherapy Process and Outcome
+        url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=1722822&HistoricalAwards=false
+        start: 2017
+        end: 2022
+        lines:
+          - National Science Foundation (IIS, Smart and Connected Health), 1722822
+          - "Role: Co-Investigator (PIs: Cohn, Morency, Swartz; Co-Is: Bylsma, Fournier)"
+
+  - title: Journal Articles
+    publications: [article-journal, article]
+
+  - title: Peer-Reviewed Proceedings
+    note: >-
+      In computer science, original research papers about completed studies are submitted
+      to conferences. Submissions go through a full peer-review process and the accepted
+      papers are published as proceedings.
+    publications: [paper-conference]
+
+  - title: Book Chapters
+    publications: [chapter]
+
+  - title: Datasets and Benchmarks
+    items:
+      - what: FriendBench
+        url: https://huggingface.co/datasets/fluid-concepts/friend-bench
+        start: 2026
+        lines: ["Benchmark for telling friends from strangers in 20-second conversation clips: 96 dyads, human ratings, and 26 multimodal models (Girard et al., 2026)"]
+      - what: Seamless Interaction
+        url: https://ai.meta.com/research/seamless-interaction/
+        start: 2025
+        lines: ["Over 4,000 hours of face-to-face interaction from more than 4,000 participants in diverse contexts, built for social AI research (Agrawal et al., 2025)"]
+      - what: DynAMoS
+        url: https://dynamos.mgb.org/
+        start: 2023
+        lines: ["Dynamic affective movie clips (22 clips) with metadata and ratings of their emotional content from 83 participants, built for subjectivity analysis (Girard et al., 2023)"]
+      - what: GFT
+        url: http://osf.io/7wcyz
+        start: 2017
+        lines: ["Group Formation Task database: video of spontaneous behavior during unscripted social interactions, with frame-level FACS annotations for 96 participants (Girard et al., 2017)"]
+      - what: MMSE / BP4D+
+        url: http://bit.ly/2yg39Cn
+        start: 2016
+        lines: ["Multimodal Spontaneous Emotion database: BP4D plus thermal and physiological data, with frame-level FACS annotations for 140 participants (Zhang et al., 2016)"]
+      - what: BP4D
+        url: http://bit.ly/2yg39Cn
+        start: 2014
+        lines: ["Binghamton-Pittsburgh 4D database: 3D video of spontaneous behavior during emotion elicitation, with frame-level FACS annotations for 41 participants (Zhang et al., 2014)"]
+
+  - title: Software
+    resources: [Statistics Software, Research Software, Quarto Extensions, Docker Images]
+
+  - title: Invited Presentations
+    items:
+      - {what: Social Artificial Intelligence Workshop, start: 09/2024, lines: ["Contextualizing social artificial intelligence for gender, culture, and more"]}
+      - {what: Embracing Ambiguity and Subjectivity in Emotion Research Workshop, start: 09/2024, lines: [Theoretical and statistical foundations of ambiguity and subjectivity]}
+      - {what: "Keynote Address, Kansas Data Science Consortium Conference", start: 05/2024, lines: [Data science for studying big online and social media data]}
+      - {what: "Department of Linguistics, University of Kansas", start: 03/2024, lines: [Clinical applications of natural language processing]}
+      - {what: "Department of Psychology, University of Illinois at Urbana-Champaign", start: 09/2021, lines: [Reconsidering the Duchenne smile]}
+      - {what: "Department of Psychology, Northwestern University", start: 06/2021, lines: [A conceptual introduction to machine learning]}
+      - {what: "McLean Hospital’s Technology in Psychiatry Summit", start: 10/2019, lines: [Harnessing natural language for prediction and prevention]}
+      - {what: "Society for Affective Science’s Preconference on Affective Computing", start: 04/2017, lines: [Interdisciplinary exchange in affective computing]}
+      - {what: "Media Lab, Massachusetts Institute of Technology (MIT)", start: 04/2017, lines: [Frontiers where psychology meets affective computing]}
+      - {what: Microsoft Research, start: 01/2017, lines: [Leveraging technology to study and assess depression]}
+      - {what: "Psi Chi Honor Society, University of Pittsburgh Chapter", start: 09/2016, lines: [Leveraging technology for psychological science]}
+
+  - title: Training Workshops
+    note: This section lists training workshops where I was an instructor, not an attendee.
+    items:
+      - what: Transitioning to R for Multilevel Modeling
+        start: 2024
+        where: Online
+        lines:
+          - 9-hour summer course on multilevel modeling (generalized mixed modeling) in R
+          - "*Statistics, Methods, and Research Training (SMaRT) Workshops*"
+      - what: Transitioning to R for Statistics
+        start: 2024
+        end: 2025
+        where: Online
+        lines:
+          - 9-hour summer course on statistical analysis (generalized linear modeling) in R
+          - "*Statistics, Methods, and Research Training (SMaRT) Workshops*"
+      - what: Intermediate R for Researchers
+        start: 2023
+        end: 2025
+        where: Online
+        lines:
+          - 18-hour summer course on intermediate programming and data science in R
+          - "*Statistics, Methods, and Research Training (SMaRT) Workshops*"
+      - what: Applied Machine Learning in R
+        start: 2021
+        end: 2025
+        where: Online
+        lines:
+          - 16-hour summer course on applied predictive modeling in R
+          - "*Statistics, Methods, and Research Training (SMaRT) Workshops*"
+      - what: Introduction to R for Researchers
+        start: 2019
+        end: 2025
+        where: Online
+        lines:
+          - 12-hour summer course on introductory programming and data science in R
+          - "*Statistics, Methods, and Research Training (SMaRT) Workshops*"
+      - what: Measurement Validation in Affective Computing
+        start: 09/2023
+        where: Boston, MA
+        lines:
+          - 3-hour tutorial on measurement validation theory and methods
+          - "*International Conference on Affective Computing and Intelligent Interaction*"
+      - what: Circumplex Data Analysis and Visualization
+        start: 06/2018
+        where: Montréal, Canada
+        lines:
+          - 1-hour invited workshop on analyzing and plotting circumplex data in R
+          - "*Annual Meeting of the Society for Interpersonal Theory and Research*"
+      - what: Statistical Methods for Affective Computing
+        start: 2017
+        end: 2018
+        where: ["Washington, DC", "Xi’an, China"]
+        lines:
+          - 4-hour invited workshop on statistical inference and data analysis
+          - "*IEEE International Conference on Automated Face and Gesture Recognition*"
+      - what: Facial Expression Analysis
+        start: 09/2015
+        where: Arlington, VA
+        lines:
+          - 4-hour workshop on methods and applications of facial computing
+          - "*IEEE International Conference on Biometrics: Theory, Applications, and Systems*"
+
+  - title: Teaching Experience
+    items:
+      - what: Multilevel Modeling, *University of Kansas*
+        start: 2025
+        end: 2026
+        lines: [Instructor and developer of course materials, Attended by 30 doctoral students from psychology and related fields]
+      - what: Statistical Methods in Psychology, *University of Kansas*
+        start: 2021
+        end: 2025
+        lines: [Instructor and developer of course materials, Attended by 15–25 doctoral students from psychology and related fields]
+      - what: Foundations of Data Science, *University of Kansas*
+        start: 2021
+        end: 2023
+        lines: [Instructor and developer of course materials, Attended by 12 doctoral students from psychology]
+      - what: Hands-on Data Science, *University of Kansas*
+        start: 2020
+        end: 2025
+        lines: [Instructor and developer of course materials, Attended by 30 undergraduate students from psychology]
+      - what: Multimodal Affective Computing, *Carnegie Mellon University*
+        start: 2019
+        lines: [Co-instructor and co-developer of course materials, Attended by 20 masters students from computer science]
+      - what: Learning and Motivation, *University of Pittsburgh*
+        start: 2016
+        lines: [Instructor and developer of course materials, Attended by 70 undergraduate students from psychology]
+
+  - title: Clinical Experience
+    items:
+      - {what: "Predoctoral Internship, University of Mississippi Medical Center", start: 2017, end: 2018}
+      - {what: "Externship, Personality Processes and Outcomes Lab, University of Pittsburgh", start: 2016, end: 2017}
+      - {what: "Externship, Services for Teens at Risk Clinic, Western Psychiatric Institute and Clinic", start: 2014, end: 2015}
+      - {what: "Practicum, Clinical Psychology Center, University of Pittsburgh", start: 2011, end: 2017}
+
+  - title: Advising and Mentorship
+    items:
+      - {what: "Rebecca Wood, *Doctoral Student, Psychology (BBQ), University of Kansas*", start: 2026, end: present}
+      - {what: "Brett Welch, *Postdoctoral Scholar, Psychology, University of Kansas*", start: 2024, end: 2025}
+      - {what: "Daiil Jun, *Doctoral Student, Psychology (CPS), University of Kansas*", start: 2024, end: present}
+      - {what: "Aaron Simmons, *Doctoral Student, Psychology (BBQ), University of Kansas*", start: 2023, end: present}
+      - {what: "Yuanyuan Yang, *Doctoral Student, Psychology (CPS), University of Kansas*", start: 2023, end: present}
+      - {what: "Dasha Yermol, *Doctoral Student, Psychology (BBQ), University of Kansas*", start: 2023, end: present}
+      - {what: "Kassandra Gray, *Doctoral Student, Psychology (CPS), University of Kansas*", start: 2022, end: present}
+      - {what: "Victoria Lin, *Masters Student, Data Science, Carnegie Mellon University*", start: 2019, end: 2020}
+
+  - title: Professional Memberships
+    items:
+      - {what: Hierarchical Taxonomy of Psychopathology (HiTOP), start: 2024, end: present}
+      - {what: Society for Personality and Social Psychology (SPSP), start: 2020, end: present}
+      - {what: Society for the Improvement of Psychological Science (SIPS), start: 2019, end: present}
+      - {what: Society for Affective Science (SAS), start: 2017, end: present}
+      - {what: Society for Interpersonal Theory and Research (SITAR), start: 2015, end: present}
+      - {what: Association for Psychological Science (APS), start: 2014, end: present}
+      - {what: Association for the Advancement of Affective Computing (AAAC), start: 2011, end: present}
+      - {what: Institute of Electrical and Electronic Engineers (IEEE), start: 2011, end: present}
+
+  - title: Professional Leadership
+    items:
+      - {what: "Co-Chair, SAS Preconference on Affective Computing", start: 2026}
+      - {what: "Methods Committee Member, SAS", start: 2025, end: 2028}
+      - {what: "Program Committee Member, FG Conference", start: 2025}
+      - {what: "President, SITAR", start: 2025}
+      - {what: "Chair, Software & Web Development Workgroup, HiTOP", start: 2024, end: 2027}
+      - {what: "President-Elect, SITAR", start: 2024}
+      - {what: "Program Committee Member, ACII Conference", start: 2023}
+      - {what: "Vice President, SITAR", start: 2023}
+      - {what: "Website Committee Chair, SAS", start: 2021, end: 2024}
+      - {what: "Awards Committee Member, SIPS", start: 2020, end: 2023}
+      - {what: "Website Committee Member, SAS", start: 2019, end: 2021}
+      - {what: "Member-at-Large, SITAR", start: 2019, end: 2020}
+      - {what: "Assistant Committee Member, AAAC", start: 2018, end: 2024}
+      - {what: "Web Chair, SITAR", start: 2017, end: 2022}
+      - {what: "Student Caucus Executive Board Member, APS", start: 2017, end: 2018}
+
+  - title: Professional Honors
+    items:
+      - what: Shulenburger Award for Innovation and Advocacy in Scholarly Communication
+        url: https://lib.ku.edu/services/scholarly-communication/shulenburgeraward
+        start: 2024
+      - what: Teaching Fund Small Grant, *Association for Psychological Science*
+        url: https://www.psychologicalscience.org/members/teaching/fund/small-grants
+        start: 2024
+      - what: Barlow Speakership Award, *University of Mississippi Medical Center*
+        url: https://www.umc.edu/news/Miscellaneous/2018/01/Thursday,%20January%204/physiology-seminar,-orthopaedic-grand-rounds-talk-highlight-upcoming-events1.html
+        start: 2017
+      - what: Wiggins Student Award, *Society for Interpersonal Theory and Research*
+        url: http://sitarsociety.org/awards/
+        start: 2017
+      - what: Bassell Student Award, *University of Pittsburgh*
+        url: http://psychology.pitt.edu/department-awards
+        start: 2017
+      - what: Outstanding Presenter Award, *University of Pittsburgh Grad Expo*
+        url: http://pre.asgso.pitt.edu/awards-and-grants/grad-expo/grad-expo-2017/
+        start: 2017
+      - what: Outstanding Reviewer Award, *IEEE Automated Face & Gesture Recognition*
+        url: https://fg2015.org
+        start: 2015
