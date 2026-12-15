@@ -25,7 +25,7 @@ execute:
 
 All papers published by Dr. Girard, organized by year. Click a paper's *title* to visit the publisher page. *Abstract*, *Citation*, and *BibTeX* reveal the summary, the APA reference, and the BibTeX entry (click again to close). *Preprint* links to a free author version and *Materials* to an open repository with data and code.
 
-[★ marks work led or co-led by our lab.]{style="font-size:0.9rem; color:#6d675f;"}
+Click a research area above a title to show only papers in that area, or click a ★ to show only work led or co-led by our lab.
 
 
 ```{r setup}
@@ -218,24 +218,44 @@ rows <- tibble(
   background: #333; color: #fff; padding: 3px 7px; border-radius: 6px; display: none;
 }
 
-/* Lab-led star on Abstract link */
+/* Lab-led star: a button that filters to lab-led papers */
 .pub-actions .lab-star {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  line-height: 1;
-  color: #ffb300;
-  user-select: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; line-height: 1; color: #ffb300;
+  background: none; border: 0; padding: 0 2px; border-radius: 4px; cursor: pointer;
 }
-.pub-actions .lab-star[role="img"] {
-  cursor: default;
-}
+.pub-actions .lab-star:hover, .pub-actions .lab-star:focus-visible { color: #d99800; }
+.pub-actions .lab-star[aria-pressed="true"] { box-shadow: 0 0 0 1.5px #1c1a17; }
 .pub-actions .lab-star .sr-only {
   position: absolute;
   width: 1px; height: 1px;
   padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Research-area labels above the title; each one filters the page to its area */
+.pub-areas { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 4px; }
+.area-tag {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6d675f;
+}
+.area-tag .dot {
+  display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%;
+  margin-right: 0.35em; vertical-align: 0.05em; background: var(--c);
+}
+.area-tag:hover, .area-tag:focus-visible { color: #1c1a17; text-decoration: underline; text-underline-offset: 3px; }
+.area-tag[aria-pressed="true"] { color: #1c1a17; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Filter status bar, shown only while a filter is on */
+.pub-filter {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+  margin: 18px 0 4px; padding: 10px 14px;
+  background: #f4f0e9; border: 1px solid #e2dbd0; border-radius: 10px;
+}
+.pub-filter[hidden] { display: none; }
+.pub-filter-clear {
+  background: none; border: 0; padding: 0; cursor: pointer; font-weight: 600; color: #1c1a17;
+  text-decoration: underline; text-underline-offset: 3px;
 }
 ```
 
@@ -346,6 +366,60 @@ rows <- tibble(
   }, false);
 })();
 
+// Filtering by research area (labels above each title) and by lab-led papers (the stars).
+// The filter is kept in the address (?area=verb&lab=1) so a filtered view can be linked to.
+(function () {
+  const state = { area: null, lab: false };
+  const params = new URLSearchParams(location.search);
+  state.area = params.get('area');
+  state.lab = params.get('lab') === '1';
+
+  function apply(scroll) {
+    const cards = document.querySelectorAll('.pub-card');
+    let shown = 0;
+    cards.forEach(card => {
+      const areas = (card.dataset.areas || '').split(' ');
+      const ok = (!state.area || areas.includes(state.area)) && (!state.lab || card.dataset.primary === 'true');
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    document.querySelectorAll('.year-group').forEach(g => { g.hidden = !g.querySelector('.pub-card:not([hidden])'); });
+    document.querySelectorAll('.area-tag').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.area === state.area)));
+    document.querySelectorAll('.lab-star').forEach(t => t.setAttribute('aria-pressed', String(state.lab)));
+
+    const bar = document.querySelector('.pub-filter');
+    if (!bar) return;
+    const active = state.area || state.lab;
+    bar.hidden = !active;
+    if (active) {
+      const tag = state.area && document.querySelector('.area-tag[data-area="' + state.area + '"]');
+      const parts = [];
+      if (tag) parts.push('in ' + tag.dataset.name);
+      if (state.lab) parts.push('led by our lab');
+      bar.querySelector('.pub-filter-text').textContent =
+        'Showing ' + shown + ' of ' + cards.length + ' papers ' + parts.join(', ') + '.';
+      if (scroll) bar.scrollIntoView({ block: 'center' });
+    }
+    const q = new URLSearchParams(location.search);
+    state.area ? q.set('area', state.area) : q.delete('area');
+    state.lab ? q.set('lab', '1') : q.delete('lab');
+    const qs = q.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+
+  document.addEventListener('click', evt => {
+    const tag = evt.target.closest('.area-tag');
+    const star = evt.target.closest('.lab-star');
+    const clear = evt.target.closest('.pub-filter-clear');
+    if (tag) state.area = state.area === tag.dataset.area ? null : tag.dataset.area;
+    else if (star) state.lab = !state.lab;
+    else if (clear) { state.area = null; state.lab = false; }
+    else return;
+    apply(!clear);
+  });
+  document.addEventListener('DOMContentLoaded', () => apply(false));
+})();
+
 // a link to a paper card lands under the fixed navbar; re-scroll once fonts have loaded, since the layout above shifts as they arrive
 (function () {
   const jump = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && el.classList.contains('pub-card')) el.scrollIntoView({ block: 'start' }); };
@@ -357,6 +431,28 @@ rows <- tibble(
 
 ```{r}
 #| label: render-publications
+
+# research areas per paper, from the homepage ring data (scripts/build_ring.py)
+ring <- jsonlite::fromJSON("data/ring.json", simplifyVector = FALSE)
+sub_info <- list()
+for (a in names(ring$taxonomy)) {
+  if (a == "desc") next
+  for (s in names(ring$taxonomy[[a]]$subs)) {
+    sub_info[[s]] <- list(name = ring$taxonomy[[a]]$subs[[s]], col = ring$taxonomy[[a]]$col)
+  }
+}
+paper_areas <- setNames(lapply(ring$nodes, function(n) unlist(n$subs)), vapply(ring$nodes, `[[`, "", "key"))
+
+area_labels <- function(key) {
+  subs <- paper_areas[[key]]
+  if (!length(subs)) return(NULL)
+  tags$div(class = "pub-areas", lapply(subs, function(s) tags$button(
+    type = "button", class = "area-tag", `data-area` = s, `data-name` = sub_info[[s]]$name,
+    `aria-pressed` = "false", title = paste("Show only", sub_info[[s]]$name, "papers"),
+    tags$span(class = "dot", style = paste0("--c:", sub_info[[s]]$col), `aria-hidden` = "true"),
+    sub_info[[s]]$name
+  )))
+}
 
 build_card <- function(
   key, entry, title, authors_card, year, venue,
@@ -392,13 +488,13 @@ build_card <- function(
   actions <- tags$div(
     class = "pub-actions",
     # Standalone star badge (only if primary)
-    if (isTRUE(primary)) tags$span(
+    if (isTRUE(primary)) tags$button(
+      type  = "button",
       class = "lab-star",
-      role  = "img",
-      title = "This project was led by the AffCom lab",
-      `aria-label` = "This project was led by the AffCom lab",
-      "★",
-      tags$span(class = "sr-only", " This project was led by the AffCom lab")
+      `aria-pressed` = "false",
+      title = "Led by the AffCom lab. Click to show only lab-led papers.",
+      tags$span(`aria-hidden` = "true", "★"),
+      tags$span(class = "sr-only", "Led by the AffCom lab. Show only lab-led papers.")
     ),
     # Action links
     tags$a("Abstract", href = "#", `data-action`="abstract", role="button"),
@@ -419,7 +515,9 @@ build_card <- function(
     tags$div(class = "content")
   )
 
-  tags$div(class = "pub-card", id = key, `data-key` = key, ttl_node, meta, actions, toggle_panel, payloads)   # id lets the homepage ring link straight to a paper
+  tags$div(class = "pub-card", id = key, `data-key` = key,
+           `data-areas` = paste(paper_areas[[key]], collapse = " "), `data-primary` = tolower(isTRUE(primary)),
+           area_labels(key), ttl_node, meta, actions, toggle_panel, payloads)   # id lets the homepage ring link straight to a paper
 }
 
 years <- rows |>
@@ -445,7 +543,13 @@ groups <- lapply(years, function(y) {
   )
 })
 
-browsable(tags$div(groups))
+filter_bar <- tags$div(
+  class = "pub-filter", hidden = NA, role = "status", `aria-live` = "polite",
+  tags$span(class = "pub-filter-text"),
+  tags$button(type = "button", class = "pub-filter-clear", "Show all papers")
+)
+
+browsable(tags$div(filter_bar, groups))
 ```
 
 ```{r}
