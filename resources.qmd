@@ -104,7 +104,7 @@ R package for analyzing and visualizing circular data.
 
 ### [easystats](https://easystats.github.io/easystats/)
 
-Ecosystem of R packages for statistical modeling, visualization, and reporting.
+Ecosystem of R packages for statistical modeling, visualization, and reporting. Core team member (one of eight) and primary maintainer of the correlation and datawizard packages.
 :::
 
 ::: {.res-card}
